@@ -14,6 +14,39 @@
     "learning": "trung tâm",
     "center": "học tập.",
     "deploy": "Triển khai ngay",
-    "documentation": "Tài liệu"
+    "documentation": "Tài liệu",
+    "todos": "Danh sách việc cần làm"
+  },
+  "Todos": {
+    "title": "Danh sách việc cần làm",
+    "navigation": "Điều hướng danh sách việc cần làm",
+    "home": "Trang chủ",
+    "languages": { "en": "English", "vi": "Tiếng Việt" },
+    "sharedNotice": "Danh sách này được chia sẻ với tất cả người có thể truy cập ứng dụng.",
+    "newTitle": "Việc cần làm mới",
+    "add": "Thêm",
+    "save": "Lưu",
+    "saving": "Đang lưu…",
+    "delete": "Xóa",
+    "deleting": "Đang xóa…",
+    "deleteLabel": "Xóa {title}",
+    "editTitle": "Chỉnh sửa tên của {title}",
+    "markActive": "Đánh dấu chưa hoàn thành",
+    "markActiveLabel": "Đánh dấu {title} chưa hoàn thành",
+    "markCompleted": "Đánh dấu hoàn thành",
+    "markCompletedLabel": "Đánh dấu {title} hoàn thành",
+    "active": "Chưa hoàn thành",
+    "completed": "Đã hoàn thành",
+    "empty": "Chưa có việc nào. Hãy thêm việc ở trên.",
+    "loading": "Đang tải danh sách…",
+    "loadError": "Không thể tải danh sách. Vui lòng thử lại.",
+    "retry": "Thử lại",
+    "errors": {
+      "invalidTitle": "Nhập tên từ 1 đến 200 ký tự.",
+      "invalidId": "Mã việc cần làm không hợp lệ.",
+      "invalidStatus": "Trạng thái việc cần làm không hợp lệ.",
+      "notFound": "Việc này không còn tồn tại. Hãy tải lại trang.",
+      "databaseError": "Không thể lưu thay đổi. Vui lòng thử lại."
+    }
   }
 }

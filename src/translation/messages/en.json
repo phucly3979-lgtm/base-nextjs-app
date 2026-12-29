@@ -14,6 +14,39 @@
     "learning": "Learning",
     "center": "center.",
     "deploy": "Deploy Now",
-    "documentation": "Documentation"
+    "documentation": "Documentation",
+    "todos": "Todo list"
+  },
+  "Todos": {
+    "title": "Todo list",
+    "navigation": "Todo navigation",
+    "home": "Home",
+    "languages": { "en": "English", "vi": "Tiếng Việt" },
+    "sharedNotice": "This list is shared with everyone who can access this app.",
+    "newTitle": "New todo",
+    "add": "Add",
+    "save": "Save",
+    "saving": "Saving…",
+    "delete": "Delete",
+    "deleting": "Deleting…",
+    "deleteLabel": "Delete {title}",
+    "editTitle": "Edit title for {title}",
+    "markActive": "Mark active",
+    "markActiveLabel": "Mark {title} active",
+    "markCompleted": "Mark completed",
+    "markCompletedLabel": "Mark {title} completed",
+    "active": "Active",
+    "completed": "Completed",
+    "empty": "No todos yet. Add one above.",
+    "loading": "Loading todos…",
+    "loadError": "Could not load todos. Please try again.",
+    "retry": "Retry",
+    "errors": {
+      "invalidTitle": "Enter a title between 1 and 200 characters.",
+      "invalidId": "This todo has an invalid ID.",
+      "invalidStatus": "This todo has an invalid status.",
+      "notFound": "This todo no longer exists. Refresh the page.",
+      "databaseError": "Could not save your changes. Please try again."
+    }
   }
 }

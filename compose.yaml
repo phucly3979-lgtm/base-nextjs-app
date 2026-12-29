@@ -1,0 +1,36 @@
+# Local development only. Do not use these credentials in production.
+#
+# Commands (run from the project root):
+#   docker compose up -d --wait      Start PostgreSQL and wait until it is ready
+#   docker compose ps                Show container status and health
+#   docker compose logs -f postgres  Follow the logs (Ctrl+C to exit)
+#   docker compose exec postgres psql -U postgres -d todos
+#                                    Open a SQL shell (\q to exit)
+#   docker compose stop              Stop the container without removing it
+#   docker compose start             Start a stopped container again
+#   docker compose restart           Restart the container
+#   docker compose down              Remove the container, keep the data
+#   docker compose down -v           Remove the container and DELETE all data
+#
+# Apply database migrations after the first start:
+#   bun run db:migrate
+services:
+  postgres:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: todos
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d todos"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres-data:
