@@ -1,0 +1,17 @@
+{
+  "HomePage": {
+    "languageSelector": "Ngôn ngữ",
+    "languages": {
+      "en": "English",
+      "vi": "Tiếng Việt"
+    },
+    "title": "Để bắt đầu, hãy chỉnh sửa tệp <code>page.tsx</code>.",
+    "description": "Bạn đang tìm điểm bắt đầu hoặc hướng dẫn? Hãy xem",
+    "templates": "các mẫu",
+    "or": "hoặc",
+    "learning": "trung tâm",
+    "center": "học tập.",
+    "deploy": "Triển khai ngay",
+    "documentation": "Tài liệu"
+  }
+}
