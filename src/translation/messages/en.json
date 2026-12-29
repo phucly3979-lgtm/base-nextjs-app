@@ -1,6 +1,8 @@
 {
   "HomePage": {
     "languageSelector": "Language",
+    "nextLogoAlt": "Next.js logo",
+    "vercelLogoAlt": "Vercel logomark",
     "languages": {
       "en": "English",
       "vi": "Tiếng Việt"
