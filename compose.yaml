@@ -2,6 +2,10 @@
 #
 # Commands (run from the project root):
 #   docker compose up -d --wait      Start PostgreSQL and wait until it is ready
+#   docker compose --profile app up -d --build --wait
+#                                    Build and start the app and PostgreSQL
+#   docker compose --profile app down
+#                                    Remove app containers, keep database data
 #   docker compose ps                Show container status and health
 #   docker compose logs -f postgres  Follow the logs (Ctrl+C to exit)
 #   docker compose exec postgres psql -U postgres -d todos
@@ -12,8 +16,8 @@
 #   docker compose down              Remove the container, keep the data
 #   docker compose down -v           Remove the container and DELETE all data
 #
-# Apply database migrations after the first start:
-#   bun run db:migrate
+# For database-only development, apply migrations with bun run db:migrate.
+# The app profile applies migrations automatically before starting the app.
 services:
   postgres:
     image: postgres:18-alpine
@@ -31,6 +35,32 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+
+  migrate:
+    profiles: ["app"]
+    build:
+      context: .
+      target: builder
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/todos
+    command: ["bun", "run", "db:migrate"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  app:
+    profiles: ["app"]
+    build:
+      context: .
+      target: runner
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/todos
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
 
 volumes:
   postgres-data:
